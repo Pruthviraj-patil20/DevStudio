@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bg-care" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08101D"/>
+      <stop offset="100%" stop-color="#13233A"/>
+    </linearGradient>
+    <linearGradient id="acc-care" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg-care)"/>
+  <circle cx="300" cy="180" r="135" fill="#22D3EE" fill-opacity="0.08"/>
+  <circle cx="300" cy="180" r="96" stroke="#6366F1" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 6"/>
+  <!-- Outer Care Nodes -->
+  <circle cx="132" cy="120" r="32" fill="#141E30" stroke="#22D3EE" stroke-width="2"/>
+  <circle cx="132" cy="113" r="8" fill="#22D3EE"/>
+  <path d="M117 135C117 127 124 123 132 123C140 123 147 127 147 135" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+
+  <circle cx="468" cy="120" r="32" fill="#141E30" stroke="#6366F1" stroke-width="2"/>
+  <circle cx="468" cy="113" r="8" fill="#6366F1"/>
+  <path d="M453 135C453 127 460 123 468 123C476 123 483 127 483 135" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
+
+  <circle cx="152" cy="256" r="28" fill="#141E30" stroke="#6366F1" stroke-width="2"/>
+  <rect x="140" y="253" width="24" height="6" rx="3" fill="#6366F1"/>
+  <rect x="149" y="244" width="6" height="24" rx="3" fill="#6366F1"/>
+
+  <circle cx="448" cy="256" r="28" fill="#141E30" stroke="#22D3EE" stroke-width="2"/>
+  <path d="M434 256H442L446 246L452 266L456 256H462" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Connecting Lines -->
+  <line x1="164" y1="130" x2="228" y2="156" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="436" y1="130" x2="372" y2="156" stroke="#6366F1" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="178" y1="242" x2="232" y2="212" stroke="#6366F1" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="422" y1="242" x2="368" y2="212" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Center Hub Card -->
+  <rect x="220" y="108" width="160" height="144" rx="22" fill="#0F172A" stroke="url(#acc-care)" stroke-width="2.5"/>
+  <rect x="286" y="138" width="28" height="62" rx="8" fill="url(#acc-care)"/>
+  <rect x="269" y="155" width="62" height="28" rx="8" fill="url(#acc-care)"/>
+  <rect x="252" y="218" width="96" height="10" rx="5" fill="#F8FAFC" fill-opacity="0.85"/>
+</svg>

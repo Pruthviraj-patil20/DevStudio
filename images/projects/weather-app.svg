@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bg-weather" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080E1C"/>
+      <stop offset="100%" stop-color="#14233C"/>
+    </linearGradient>
+    <linearGradient id="sun-weather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg-weather)"/>
+  <circle cx="440" cy="110" r="110" fill="#22D3EE" fill-opacity="0.12"/>
+  <rect x="76" y="48" width="448" height="264" rx="18" fill="#0F172A" stroke="#28354E" stroke-width="2"/>
+  <!-- Search Pill -->
+  <rect x="104" y="74" width="268" height="34" rx="17" fill="#141E30" stroke="#28354E"/>
+  <circle cx="126" cy="91" r="7" stroke="#22D3EE" stroke-width="2"/>
+  <line x1="131" y1="96" x2="136" y2="101" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+  <rect x="146" y="87" width="110" height="8" rx="4" fill="#A3B1C6" fill-opacity="0.7"/>
+  <!-- Sun + Cloud Graphic -->
+  <circle cx="426" cy="126" r="34" fill="url(#sun-weather)"/>
+  <path d="M350 176C350 158 364 144 382 144C386 128 400 116 418 116C439 116 456 132 458 152C472 154 484 166 484 180C484 196 471 208 455 208H380C363 208 350 194 350 176Z" fill="#1E293B" stroke="#6366F1" stroke-width="2.5"/>
+  <!-- Temperature Block -->
+  <rect x="104" y="132" width="136" height="34" rx="8" fill="#F8FAFC"/>
+  <rect x="104" y="178" width="168" height="10" rx="5" fill="#22D3EE"/>
+  <!-- Forecast Tiles -->
+  <rect x="104" y="222" width="90" height="66" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="124" y="238" width="50" height="8" rx="4" fill="#A3B1C6"/>
+  <rect x="130" y="258" width="38" height="12" rx="6" fill="#22D3EE"/>
+
+  <rect x="208" y="222" width="90" height="66" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="228" y="238" width="50" height="8" rx="4" fill="#A3B1C6"/>
+  <rect x="234" y="258" width="38" height="12" rx="6" fill="#6366F1"/>
+
+  <rect x="312" y="222" width="90" height="66" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="332" y="238" width="50" height="8" rx="4" fill="#A3B1C6"/>
+  <rect x="338" y="258" width="38" height="12" rx="6" fill="#22D3EE"/>
+
+  <rect x="416" y="222" width="80" height="66" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="432" y="238" width="48" height="8" rx="4" fill="#A3B1C6"/>
+  <rect x="438" y="258" width="36" height="12" rx="6" fill="#6366F1"/>
+</svg>

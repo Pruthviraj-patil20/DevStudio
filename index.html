@@ -6,6 +6,9 @@
   <meta name="description" content="Personal developer portfolio of Pruthviraj Patil, Frontend Developer and B.Tech Student. Explore technical skills, featured web development projects including OmniStore, and contact links.">
   <meta name="author" content="Pruthviraj Patil">
   <title>Pruthviraj Patil | Frontend Developer &amp; B.Tech Student — DevStudio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -16,6 +19,13 @@
         <span class="brand-monogram" aria-hidden="true">PP</span>
         <span class="brand-name">Pruthviraj Patil</span>
       </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </label>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
@@ -42,10 +52,16 @@
   <main>
     <!-- Hero Section -->
     <section id="home" class="section hero-section" aria-labelledby="hero-heading">
+      <div class="hero-ambient" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-content">
-          <p class="hero-eyebrow">DevStudio Portfolio</p>
-          <h1 id="hero-heading" class="hero-title">Hi, I'm Pruthviraj Patil</h1>
+          <p class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            DevStudio Portfolio
+          </p>
+          <h1 id="hero-heading" class="hero-title">
+            Hi, I'm <span class="gradient-text">Pruthviraj Patil</span>
+          </h1>
           <p class="hero-subtitle">Frontend Developer &amp; B.Tech Student</p>
           <p class="hero-description">
             I design and build responsive, accessible, and user-focused web applications.
@@ -62,28 +78,47 @@
               target="_blank"
               rel="noopener noreferrer"
             >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
               GitHub Profile
             </a>
           </div>
         </div>
 
-        <figure class="hero-media">
-          <img
-            src="images/profile.jpg"
-            alt="Portrait of Pruthviraj Patil, Frontend Developer and B.Tech Student"
-            class="hero-photo"
-          >
-        </figure>
+        <div class="hero-media-wrap">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-geo-ring" aria-hidden="true"></div>
+          <div class="hero-geo-dots" aria-hidden="true"></div>
+          <figure class="hero-media">
+            <img
+              src="images/profile.jpg"
+              alt="Portrait of Pruthviraj Patil, Frontend Developer and B.Tech Student"
+              class="hero-photo"
+              width="480"
+              height="640"
+            >
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- About Me Section -->
     <section id="about" class="section about-section" aria-labelledby="about-heading">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="about-heading" class="section-title">About Me</h2>
-          <p class="section-subtitle">A closer look at my focus and approach to software development.</p>
-        </header>
+      <div class="container about-layout">
+        <div class="about-intro">
+          <header class="section-header section-header-left">
+            <h2 id="about-heading" class="section-title">About Me</h2>
+            <div class="section-underline" aria-hidden="true"></div>
+            <p class="section-subtitle">A closer look at my focus and approach to software development.</p>
+          </header>
+
+          <ul class="about-pillars" aria-label="Core Focus Areas">
+            <li class="about-pillar">Semantic &amp; Responsive Web Development</li>
+            <li class="about-pillar">Structured Programming &amp; Problem Solving</li>
+            <li class="about-pillar">Building Practical Real-World Projects</li>
+          </ul>
+        </div>
 
         <div class="about-content">
           <p class="about-text">
@@ -106,6 +141,7 @@
       <div class="container">
         <header class="section-header">
           <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+          <div class="section-underline" aria-hidden="true"></div>
           <p class="section-subtitle">Technologies, languages, and tools I work with.</p>
         </header>
 
@@ -113,36 +149,139 @@
           <article class="skill-group">
             <h3 class="skill-group-title">Frontend Development</h3>
             <ul class="skill-list">
-              <li class="skill-item">HTML5</li>
-              <li class="skill-item">CSS3</li>
-              <li class="skill-item">JavaScript</li>
-              <li class="skill-item">React JS</li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-html" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"/>
+                    <path d="M8.5 8h7l-.3 3.5H9l.3 3.5 2.7.8 2.7-.8.2-1.8"/>
+                  </svg>
+                </span>
+                <span class="skill-name">HTML5</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-css" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"/>
+                    <path d="M8 8h8l-4 3.5h3.5l-.4 4-3.1 1-3.1-1-.1-1.5"/>
+                  </svg>
+                </span>
+                <span class="skill-name">CSS3</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-js" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                    <path d="M10 10v5a2 2 0 01-2 2"/>
+                    <path d="M17 11.5a2 2 0 00-2-1.5c-1.1 0-2 .7-2 1.7 0 2 4 1.3 4 3.5 0 1-.9 1.8-2.1 1.8a2.2 2.2 0 01-2.1-1.5"/>
+                  </svg>
+                </span>
+                <span class="skill-name">JavaScript</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-react" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+                    <ellipse cx="12" cy="12" rx="9" ry="3.8"/>
+                    <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/>
+                    <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>
+                  </svg>
+                </span>
+                <span class="skill-name">React JS</span>
+              </li>
             </ul>
           </article>
 
           <article class="skill-group">
             <h3 class="skill-group-title">Backend Development</h3>
             <ul class="skill-list">
-              <li class="skill-item">Node.js</li>
-              <li class="skill-item">Express.js</li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.5l8.5 4.9v9.2L12 21.5l-8.5-4.9V7.4L12 2.5z"/>
+                    <path d="M9.5 14.5V9.5l5 5v-5"/>
+                  </svg>
+                </span>
+                <span class="skill-name">Node.js</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-express" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="3"/>
+                    <path d="M7 12h4M7 9h5M7 15h5M14.5 9.5l3 5M17.5 9.5l-3 5"/>
+                  </svg>
+                </span>
+                <span class="skill-name">Express.js</span>
+              </li>
             </ul>
           </article>
 
           <article class="skill-group">
             <h3 class="skill-group-title">Programming &amp; Data</h3>
             <ul class="skill-list">
-              <li class="skill-item">C++</li>
-              <li class="skill-item">Python</li>
-              <li class="skill-item">NumPy</li>
-              <li class="skill-item">Pandas</li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-cpp" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                    <path d="M10.5 9.8a3.2 3.2 0 100 4.4"/>
+                    <path d="M14.5 12h3M16 10.5v3"/>
+                  </svg>
+                </span>
+                <span class="skill-name">C++</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-python" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3c-3 0-4 1.2-4 3.5V9h5v1H7.5C5 10 4 11.5 4 14s1 4 3.5 4H9v-2.2c0-1.8 1.2-2.8 3-2.8h4c1.5 0 2.5-1 2.5-2.5V6.5C18.5 4.2 16 3 12 3z"/>
+                    <circle cx="10" cy="6" r="0.9" fill="currentColor" stroke="none"/>
+                    <path d="M15 18.5c2.5 0 4-1.2 4-3.5v-2.5h-5"/>
+                  </svg>
+                </span>
+                <span class="skill-name">Python</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-numpy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                    <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+                  </svg>
+                </span>
+                <span class="skill-name">NumPy</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-pandas" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="4" width="3" height="16" rx="1"/>
+                    <rect x="10.5" y="7" width="3" height="10" rx="1"/>
+                    <rect x="16" y="4" width="3" height="16" rx="1"/>
+                  </svg>
+                </span>
+                <span class="skill-name">Pandas</span>
+              </li>
             </ul>
           </article>
 
           <article class="skill-group">
             <h3 class="skill-group-title">Version Control &amp; Collaboration</h3>
             <ul class="skill-list">
-              <li class="skill-item">Git</li>
-              <li class="skill-item">GitHub</li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-git" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="2.2"/>
+                    <circle cx="6" cy="18" r="2.2"/>
+                    <circle cx="18" cy="9" r="2.2"/>
+                    <path d="M6 8.2v7.6M8.2 6h4.3a3.5 3.5 0 013.5 3"/>
+                  </svg>
+                </span>
+                <span class="skill-name">Git</span>
+              </li>
+              <li class="skill-item">
+                <span class="skill-icon skill-icon-github" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                  </svg>
+                </span>
+                <span class="skill-name">GitHub</span>
+              </li>
             </ul>
           </article>
         </div>
@@ -154,12 +293,22 @@
       <div class="container">
         <header class="section-header">
           <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+          <div class="section-underline" aria-hidden="true"></div>
           <p class="section-subtitle">Selected web and software projects built to solve practical problems.</p>
         </header>
 
         <div class="projects-grid">
           <!-- Project 1: OmniStore -->
           <article class="project-card">
+            <div class="project-media">
+              <img
+                src="images/projects/omnistore.svg"
+                alt="OmniStore e-commerce storefront interface illustration"
+                class="project-image"
+                width="600"
+                height="360"
+              >
+            </div>
             <div class="project-body">
               <h3 class="project-title">OmniStore</h3>
               <p class="project-description">
@@ -194,6 +343,15 @@
 
           <!-- Project 2: StudyFlow -->
           <article class="project-card">
+            <div class="project-media">
+              <img
+                src="images/projects/studyflow.svg"
+                alt="StudyFlow student planner and focus tracker illustration"
+                class="project-image"
+                width="600"
+                height="360"
+              >
+            </div>
             <div class="project-body">
               <h3 class="project-title">StudyFlow</h3>
               <p class="project-description">
@@ -219,6 +377,15 @@
 
           <!-- Project 3: CareCircle -->
           <article class="project-card">
+            <div class="project-media">
+              <img
+                src="images/projects/carecircle.svg"
+                alt="CareCircle community healthcare coordination illustration"
+                class="project-image"
+                width="600"
+                height="360"
+              >
+            </div>
             <div class="project-body">
               <h3 class="project-title">CareCircle</h3>
               <p class="project-description">
@@ -243,6 +410,15 @@
 
           <!-- Project 4: Kisan Suraksha -->
           <article class="project-card">
+            <div class="project-media">
+              <img
+                src="images/projects/kisan-suraksha.svg"
+                alt="Kisan Suraksha agricultural advisory application illustration"
+                class="project-image"
+                width="600"
+                height="360"
+              >
+            </div>
             <div class="project-body">
               <h3 class="project-title">Kisan Suraksha</h3>
               <p class="project-description">
@@ -268,6 +444,15 @@
 
           <!-- Project 5: Weather App -->
           <article class="project-card">
+            <div class="project-media">
+              <img
+                src="images/projects/weather-app.svg"
+                alt="Weather App forecast and temperature dashboard illustration"
+                class="project-image"
+                width="600"
+                height="360"
+              >
+            </div>
             <div class="project-body">
               <h3 class="project-title">Weather App</h3>
               <p class="project-description">
@@ -292,6 +477,15 @@
 
           <!-- Project 6: Movie Search App -->
           <article class="project-card">
+            <div class="project-media">
+              <img
+                src="images/projects/movie-search.svg"
+                alt="Movie Search App film discovery catalog illustration"
+                class="project-image"
+                width="600"
+                height="360"
+              >
+            </div>
             <div class="project-body">
               <h3 class="project-title">Movie Search App</h3>
               <p class="project-description">
@@ -322,6 +516,7 @@
       <div class="container">
         <header class="section-header">
           <h2 id="contact-heading" class="section-title">Let's Work Together</h2>
+          <div class="section-underline" aria-hidden="true"></div>
           <p class="section-subtitle">
             I am open to collaborating on web development projects, internships, and technical
             learning opportunities. Feel free to reach out or connect through the links below.
@@ -331,6 +526,11 @@
         <ul class="contact-list">
           <li class="contact-item">
             <article class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </div>
               <h3 class="contact-label">GitHub</h3>
               <a
                 href="https://github.com/Pruthviraj-patil20"
@@ -345,6 +545,11 @@
 
           <li class="contact-item">
             <article class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </div>
               <h3 class="contact-label">LinkedIn</h3>
               <a href="#" class="contact-link" aria-label="LinkedIn profile placeholder link">
                 LinkedIn Profile (Placeholder)
@@ -354,6 +559,12 @@
 
           <li class="contact-item">
             <article class="contact-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+              </div>
               <h3 class="contact-label">Email</h3>
               <a href="mailto:email@example.com" class="contact-link" aria-label="Email placeholder address">
                 email@example.com (Placeholder)
@@ -368,38 +579,69 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#home" class="brand" aria-label="Pruthviraj Patil Home">
-          <span class="brand-monogram" aria-hidden="true">PP</span>
-          <span class="brand-name">Pruthviraj Patil</span>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="brand" aria-label="Pruthviraj Patil Home">
+            <span class="brand-monogram" aria-hidden="true">PP</span>
+            <span class="brand-name">Pruthviraj Patil</span>
+          </a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <ul class="footer-nav-list">
+            <li class="footer-nav-item">
+              <a href="#home" class="footer-nav-link">Home</a>
+            </li>
+            <li class="footer-nav-item">
+              <a href="#about" class="footer-nav-link">About</a>
+            </li>
+            <li class="footer-nav-item">
+              <a href="#skills" class="footer-nav-link">Skills</a>
+            </li>
+            <li class="footer-nav-item">
+              <a href="#projects" class="footer-nav-link">Projects</a>
+            </li>
+            <li class="footer-nav-item">
+              <a href="#contact" class="footer-nav-link">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="footer-socials" aria-label="Social Media Links">
+          <a
+            href="https://github.com/Pruthviraj-patil20"
+            class="social-icon-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Profile"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-icon-link" aria-label="LinkedIn Profile (Placeholder)">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a href="mailto:email@example.com" class="social-icon-link" aria-label="Email (Placeholder)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; Copyright 2026 Pruthviraj Patil</p>
+        <a href="#top" class="btn btn-outline back-to-top">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+          Back to Top
         </a>
       </div>
-
-      <nav class="footer-nav" aria-label="Footer Navigation">
-        <ul class="footer-nav-list">
-          <li class="footer-nav-item">
-            <a href="#home" class="footer-nav-link">Home</a>
-          </li>
-          <li class="footer-nav-item">
-            <a href="#about" class="footer-nav-link">About</a>
-          </li>
-          <li class="footer-nav-item">
-            <a href="#skills" class="footer-nav-link">Skills</a>
-          </li>
-          <li class="footer-nav-item">
-            <a href="#projects" class="footer-nav-link">Projects</a>
-          </li>
-          <li class="footer-nav-item">
-            <a href="#contact" class="footer-nav-link">Contact</a>
-          </li>
-        </ul>
-      </nav>
-
-      <div class="footer-actions">
-        <a href="#top" class="btn btn-outline back-to-top">Back to Top</a>
-      </div>
-
-      <p class="footer-copyright">&copy; Copyright 2026 Pruthviraj Patil</p>
     </div>
   </footer>
 </body>

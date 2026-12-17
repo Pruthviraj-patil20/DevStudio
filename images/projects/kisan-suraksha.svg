@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bg-kisan" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08131E"/>
+      <stop offset="100%" stop-color="#132634"/>
+    </linearGradient>
+    <linearGradient id="acc-kisan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg-kisan)"/>
+  <circle cx="470" cy="84" r="64" fill="#22D3EE" fill-opacity="0.14"/>
+  <!-- Horizon Hills -->
+  <path d="M0 280C120 220 260 220 380 268C470 304 540 272 600 248V360H0V280Z" fill="#0F172A"/>
+  <path d="M0 304C150 264 290 286 430 310C510 324 560 308 600 292V360H0V304Z" fill="#141E30"/>
+  <!-- Advisory Dashboard Card -->
+  <rect x="84" y="54" width="432" height="222" rx="18" fill="#0F172A" fill-opacity="0.92" stroke="#28354E" stroke-width="2"/>
+  <!-- Shield + Sprout -->
+  <path d="M180 96L242 118V166C242 204 216 232 180 246C144 232 118 204 118 166V118L180 96Z" fill="#141E30" stroke="url(#acc-kisan)" stroke-width="3"/>
+  <path d="M180 208V152" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M180 176C180 156 196 144 214 146C212 164 198 178 180 176Z" fill="#22D3EE"/>
+  <path d="M180 164C180 144 164 134 146 138C148 156 162 166 180 164Z" fill="#6366F1"/>
+  <!-- Advisory Metric Rows -->
+  <rect x="278" y="98" width="204" height="44" rx="10" fill="#141E30" stroke="#28354E"/>
+  <circle cx="304" cy="120" r="10" fill="#22D3EE" fill-opacity="0.25"/>
+  <circle cx="304" cy="120" r="5" fill="#22D3EE"/>
+  <rect x="326" y="112" width="106" height="8" rx="4" fill="#F8FAFC"/>
+  <rect x="326" y="125" width="70" height="6" rx="3" fill="#A3B1C6" fill-opacity="0.7"/>
+
+  <rect x="278" y="154" width="204" height="44" rx="10" fill="#141E30" stroke="#28354E"/>
+  <circle cx="304" cy="176" r="10" fill="#6366F1" fill-opacity="0.25"/>
+  <circle cx="304" cy="176" r="5" fill="#6366F1"/>
+  <rect x="326" y="168" width="122" height="8" rx="4" fill="#F8FAFC"/>
+  <rect x="326" y="181" width="84" height="6" rx="3" fill="#A3B1C6" fill-opacity="0.7"/>
+
+  <rect x="278" y="210" width="204" height="38" rx="10" fill="url(#acc-kisan)" fill-opacity="0.18" stroke="#22D3EE" stroke-opacity="0.45"/>
+  <rect x="302" y="225" width="156" height="8" rx="4" fill="#F8FAFC"/>
+</svg>

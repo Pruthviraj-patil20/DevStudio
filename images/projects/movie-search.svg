@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bg-movie" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D1A"/>
+      <stop offset="100%" stop-color="#171F37"/>
+    </linearGradient>
+    <linearGradient id="acc-movie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg-movie)"/>
+  <circle cx="130" cy="70" r="85" fill="#6366F1" fill-opacity="0.14"/>
+  <circle cx="480" cy="290" r="95" fill="#22D3EE" fill-opacity="0.12"/>
+  <rect x="64" y="42" width="472" height="276" rx="18" fill="#0F172A" stroke="#28354E" stroke-width="2"/>
+  <!-- Search Bar -->
+  <rect x="92" y="68" width="416" height="38" rx="19" fill="#141E30" stroke="#6366F1" stroke-opacity="0.5"/>
+  <circle cx="118" cy="87" r="8" stroke="#22D3EE" stroke-width="2"/>
+  <line x1="124" y1="93" x2="130" y2="99" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+  <rect x="142" y="83" width="150" height="8" rx="4" fill="#F8FAFC" fill-opacity="0.8"/>
+  <rect x="434" y="76" width="64" height="22" rx="11" fill="url(#acc-movie)"/>
+  <!-- Movie Poster Cards -->
+  <rect x="92" y="126" width="124" height="168" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="104" y="138" width="100" height="106" rx="8" fill="#1E293B"/>
+  <polygon points="146,176 146,206 172,191" fill="#22D3EE"/>
+  <rect x="104" y="256" width="84" height="8" rx="4" fill="#F8FAFC"/>
+  <rect x="104" y="272" width="52" height="7" rx="3.5" fill="#22D3EE"/>
+
+  <rect x="238" y="126" width="124" height="168" rx="12" fill="#141E30" stroke="#6366F1" stroke-opacity="0.65"/>
+  <rect x="250" y="138" width="100" height="106" rx="8" fill="url(#acc-movie)" fill-opacity="0.24"/>
+  <polygon points="292,176 292,206 318,191" fill="#F8FAFC"/>
+  <rect x="250" y="256" width="90" height="8" rx="4" fill="#F8FAFC"/>
+  <rect x="250" y="272" width="58" height="7" rx="3.5" fill="#6366F1"/>
+
+  <rect x="384" y="126" width="124" height="168" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="396" y="138" width="100" height="106" rx="8" fill="#1E293B"/>
+  <polygon points="438,176 438,206 464,191" fill="#6366F1"/>
+  <rect x="396" y="256" width="76" height="8" rx="4" fill="#F8FAFC"/>
+  <rect x="396" y="272" width="46" height="7" rx="3.5" fill="#22D3EE"/>
+</svg>

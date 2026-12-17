@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none">
+  <defs>
+    <linearGradient id="bg-study" x1="0" y1="0" x2="600" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09101E"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <linearGradient id="acc-study" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg-study)"/>
+  <circle cx="110" cy="80" r="88" fill="#6366F1" fill-opacity="0.14"/>
+  <circle cx="500" cy="290" r="95" fill="#22D3EE" fill-opacity="0.12"/>
+  <!-- Planner Board -->
+  <rect x="68" y="44" width="464" height="272" rx="16" fill="#0F172A" stroke="#28354E" stroke-width="2"/>
+  <!-- Left Focus Timer Card -->
+  <rect x="92" y="72" width="176" height="216" rx="14" fill="#141E30" stroke="#28354E"/>
+  <circle cx="180" cy="154" r="48" stroke="#1E293B" stroke-width="10"/>
+  <circle cx="180" cy="154" r="48" stroke="url(#acc-study)" stroke-width="10" stroke-dasharray="226 302" stroke-linecap="round"/>
+  <rect x="152" y="148" width="56" height="12" rx="6" fill="#F8FAFC"/>
+  <rect x="128" y="232" width="104" height="30" rx="15" fill="url(#acc-study)"/>
+  <!-- Right Task Checklist -->
+  <rect x="288" y="72" width="220" height="58" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="306" y="92" width="18" height="18" rx="5" fill="#22D3EE"/>
+  <path d="M311 101L314 104L320 97" stroke="#070B14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="336" y="92" width="118" height="9" rx="4.5" fill="#F8FAFC"/>
+  <rect x="336" y="108" width="76" height="7" rx="3.5" fill="#A3B1C6" fill-opacity="0.7"/>
+
+  <rect x="288" y="146" width="220" height="58" rx="12" fill="#141E30" stroke="#6366F1" stroke-opacity="0.6"/>
+  <rect x="306" y="166" width="18" height="18" rx="5" fill="#6366F1" fill-opacity="0.3" stroke="#6366F1" stroke-width="2"/>
+  <rect x="336" y="166" width="134" height="9" rx="4.5" fill="#F8FAFC"/>
+  <rect x="336" y="182" width="90" height="7" rx="3.5" fill="#22D3EE"/>
+
+  <rect x="288" y="220" width="220" height="68" rx="12" fill="#141E30" stroke="#28354E"/>
+  <rect x="306" y="236" width="184" height="8" rx="4" fill="#1E293B"/>
+  <rect x="306" y="236" width="132" height="8" rx="4" fill="url(#acc-study)"/>
+  <rect x="306" y="256" width="100" height="8" rx="4" fill="#A3B1C6" fill-opacity="0.65"/>
+</svg>
