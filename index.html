@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body id="top">
   <!-- Header & Primary Navigation -->
@@ -21,14 +22,20 @@
         <span class="brand-name">Pruthviraj Patil</span>
       </a>
 
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
-      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </label>
+      <button
+        type="button"
+        id="nav-toggle-btn"
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+        <span class="hamburger-line" aria-hidden="true"></span>
+      </button>
 
-      <nav class="primary-nav" aria-label="Primary Navigation">
+      <nav id="primary-navigation" class="primary-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li class="nav-item">
             <a href="#home" class="nav-link">Home</a>
@@ -298,216 +305,20 @@
           <p class="section-subtitle">Selected web and software projects built to solve practical problems.</p>
         </header>
 
-        <div class="projects-grid">
-          <!-- Project 1: OmniStore -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="images/projects/omnistore.svg"
-                alt="OmniStore e-commerce storefront interface illustration"
-                class="project-image"
-                width="600"
-                height="360"
-              >
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">OmniStore</h3>
-              <p class="project-description">
-                A modern e-commerce storefront web application featuring product browsing,
-                category filtering, and an intuitive shopping cart experience.
-              </p>
-              <ul class="project-tags" aria-label="Technologies used in OmniStore">
-                <li class="tag">HTML5</li>
-                <li class="tag">CSS3</li>
-                <li class="tag">JavaScript</li>
-              </ul>
-            </div>
-            <div class="project-actions">
-              <a
-                href="https://pruthviraj-patil20.github.io/OmniStore/"
-                class="btn btn-primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Project
-              </a>
-              <a
-                href="https://github.com/Pruthviraj-patil20/OmniStore"
-                class="btn btn-outline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
-          </article>
+        <div class="projects-toolbar">
+          <div
+            id="project-filters"
+            class="project-filters"
+            role="group"
+            aria-label="Filter projects by category"
+          ></div>
+          <p id="project-count" class="project-count" aria-live="polite"></p>
+        </div>
 
-          <!-- Project 2: StudyFlow -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="images/projects/studyflow.svg"
-                alt="StudyFlow student planner and focus tracker illustration"
-                class="project-image"
-                width="600"
-                height="360"
-              >
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">StudyFlow</h3>
-              <p class="project-description">
-                A student productivity and study planner interface designed to organize daily
-                tasks, track study sessions, and manage learning goals efficiently.
-              </p>
-              <ul class="project-tags" aria-label="Technologies used in StudyFlow">
-                <li class="tag">HTML5</li>
-                <li class="tag">CSS3</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag">React JS</li>
-              </ul>
-            </div>
-            <div class="project-actions">
-              <a href="#" class="btn btn-primary" aria-label="View StudyFlow project (placeholder link)">
-                View Project
-              </a>
-              <a href="#" class="btn btn-outline" aria-label="StudyFlow GitHub repository (placeholder link)">
-                GitHub
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 3: CareCircle -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="images/projects/carecircle.svg"
-                alt="CareCircle community healthcare coordination illustration"
-                class="project-image"
-                width="600"
-                height="360"
-              >
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">CareCircle</h3>
-              <p class="project-description">
-                A community healthcare coordination platform focused on connecting patients,
-                caregivers, and local support resources in a clear, accessible interface.
-              </p>
-              <ul class="project-tags" aria-label="Technologies used in CareCircle">
-                <li class="tag">React JS</li>
-                <li class="tag">Node.js</li>
-                <li class="tag">Express.js</li>
-              </ul>
-            </div>
-            <div class="project-actions">
-              <a href="#" class="btn btn-primary" aria-label="View CareCircle project (placeholder link)">
-                View Project
-              </a>
-              <a href="#" class="btn btn-outline" aria-label="CareCircle GitHub repository (placeholder link)">
-                GitHub
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 4: Kisan Suraksha -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="images/projects/kisan-suraksha.svg"
-                alt="Kisan Suraksha agricultural advisory application illustration"
-                class="project-image"
-                width="600"
-                height="360"
-              >
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Kisan Suraksha</h3>
-              <p class="project-description">
-                An agricultural support web application built to help farmers access crop
-                guidance, weather awareness, and essential advisory information.
-              </p>
-              <ul class="project-tags" aria-label="Technologies used in Kisan Suraksha">
-                <li class="tag">HTML5</li>
-                <li class="tag">CSS3</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag">Node.js</li>
-              </ul>
-            </div>
-            <div class="project-actions">
-              <a href="#" class="btn btn-primary" aria-label="View Kisan Suraksha project (placeholder link)">
-                View Project
-              </a>
-              <a href="#" class="btn btn-outline" aria-label="Kisan Suraksha GitHub repository (placeholder link)">
-                GitHub
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 5: Weather App -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="images/projects/weather-app.svg"
-                alt="Weather App forecast and temperature dashboard illustration"
-                class="project-image"
-                width="600"
-                height="360"
-              >
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Weather App</h3>
-              <p class="project-description">
-                A real-time weather forecast application displaying current conditions,
-                temperature metrics, and city-based search using live API data.
-              </p>
-              <ul class="project-tags" aria-label="Technologies used in Weather App">
-                <li class="tag">HTML5</li>
-                <li class="tag">CSS3</li>
-                <li class="tag">JavaScript</li>
-              </ul>
-            </div>
-            <div class="project-actions">
-              <a href="#" class="btn btn-primary" aria-label="View Weather App project (placeholder link)">
-                View Project
-              </a>
-              <a href="#" class="btn btn-outline" aria-label="Weather App GitHub repository (placeholder link)">
-                GitHub
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 6: Movie Search App -->
-          <article class="project-card">
-            <div class="project-media">
-              <img
-                src="images/projects/movie-search.svg"
-                alt="Movie Search App film discovery catalog illustration"
-                class="project-image"
-                width="600"
-                height="360"
-              >
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Movie Search App</h3>
-              <p class="project-description">
-                An interactive movie discovery application allowing users to search titles,
-                browse release details, and explore film summaries cleanly.
-              </p>
-              <ul class="project-tags" aria-label="Technologies used in Movie Search App">
-                <li class="tag">React JS</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag">CSS3</li>
-              </ul>
-            </div>
-            <div class="project-actions">
-              <a href="#" class="btn btn-primary" aria-label="View Movie Search App project (placeholder link)">
-                View Project
-              </a>
-              <a href="#" class="btn btn-outline" aria-label="Movie Search App GitHub repository (placeholder link)">
-                GitHub
-              </a>
-            </div>
-          </article>
+        <div id="projects-grid" class="projects-grid">
+          <noscript>
+            <p class="projects-empty">Enable JavaScript to view and filter featured projects.</p>
+          </noscript>
         </div>
       </div>
     </section>
@@ -645,5 +456,18 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button
+    type="button"
+    id="scroll-top-btn"
+    class="scroll-top-btn"
+    aria-label="Scroll back to top"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
 </body>
 </html>
