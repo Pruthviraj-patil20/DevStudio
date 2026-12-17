@@ -117,6 +117,7 @@ h4 {
 .section {
   position: relative;
   padding-block: var(--section-py);
+  scroll-margin-top: 5.5rem;
 }
 
 /* ==========================================================================
@@ -296,11 +297,17 @@ h4 {
 
 /* Pure CSS Mobile Toggle (accessible checkbox) */
 .nav-toggle {
+  display: none;
   position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.65rem;
+  height: 2.65rem;
+  margin: 0;
   opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
+  cursor: pointer;
+  z-index: 2;
 }
 
 .nav-toggle-label {
@@ -631,6 +638,10 @@ h4 {
   box-shadow: var(--shadow-card);
 }
 
+.skill-group-wide {
+  grid-column: 1 / -1;
+}
+
 .skill-group-title {
   font-size: 1.12rem;
   font-weight: 600;
@@ -644,6 +655,10 @@ h4 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.95rem;
+}
+
+.skill-group-wide .skill-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .skill-item {
@@ -1110,6 +1125,14 @@ h4 {
     grid-template-columns: 1fr;
   }
 
+  .skill-group-wide {
+    grid-column: auto;
+  }
+
+  .skill-group-wide .skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .project-card {
     flex: 0 1 calc((100% - 1.75rem) / 2);
   }
@@ -1117,6 +1140,10 @@ h4 {
 
 /* Mobile & Narrow Tablet */
 @media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
   .nav-toggle-label {
     display: inline-flex;
   }
@@ -1127,7 +1154,7 @@ h4 {
     left: -1.25rem;
     right: -1.25rem;
     padding: 0 1.25rem;
-    background-color: rgba(7, 11, 20, 0.96);
+    background-color: rgba(7, 11, 20, 0.99);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border-subtle);
@@ -1194,6 +1221,11 @@ h4 {
     width: min(100% - 2rem, var(--container-max));
   }
 
+  .primary-nav {
+    left: -1rem;
+    right: -1rem;
+  }
+
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
@@ -1203,7 +1235,8 @@ h4 {
     width: 100%;
   }
 
-  .skill-list {
+  .skill-list,
+  .skill-group-wide .skill-list {
     grid-template-columns: 1fr;
   }
 

@@ -31,6 +31,7 @@ DevStudio/
 ├── style.css
 ├── README.md
 └── images/
+    ├── favicon.svg
     ├── profile.jpg
     └── projects/
         ├── omnistore.svg
