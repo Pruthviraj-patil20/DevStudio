@@ -4,6 +4,7 @@
    Week 2: Mobile Navigation, Dynamic Project Cards, Filtering & Interactions
    Week 3: Live GitHub Repositories (Fetch API / Async-Await), Language Filter,
            Dark & Light Mode with LocalStorage Persistence
+   Week 4: Contact Form Validation, Accessibility Improvements, SEO & Polish
    ========================================================================== */
 
 'use strict';
@@ -326,6 +327,8 @@ function createActionLink(label, href, variantClass, placeholderLabel) {
   } else {
     link.href = '#';
     link.setAttribute('aria-label', placeholderLabel);
+    link.setAttribute('aria-disabled', 'true');
+    link.title = 'Demo link coming soon';
     link.addEventListener('click', (event) => {
       event.preventDefault();
     });
@@ -351,6 +354,7 @@ function createProjectCard(project, index) {
   img.width = 600;
   img.height = 360;
   img.loading = 'lazy';
+  img.decoding = 'async';
   media.appendChild(img);
 
   const body = document.createElement('div');
@@ -384,13 +388,13 @@ function createProjectCard(project, index) {
     'View Project',
     project.link,
     'btn-primary',
-    `View Project: ${project.title} (placeholder link)`
+    `View Project — ${project.title} (coming soon)`
   );
   const githubBtn = createActionLink(
     'GitHub',
     project.github,
     'btn-outline',
-    `${project.title} GitHub repository (placeholder link)`
+    `GitHub — ${project.title} repository (coming soon)`
   );
 
   actions.append(viewBtn, githubBtn);
@@ -1144,6 +1148,254 @@ function initGitHubSection() {
 }
 
 /* ==========================================================================
+   2C. Contact Form Validation, Live Character Counter & Accessible Feedback
+   ========================================================================== */
+
+const MIN_MESSAGE_LENGTH = 20;
+const CONTACT_MESSAGES = {
+  nameError: 'Please enter your full name.',
+  emailError: 'Please enter a valid email address.',
+  messageError: 'Your message must contain at least 20 characters.',
+  success: 'Form validated successfully. This is a demo form and no email was sent.',
+};
+
+function isValidEmail(rawEmail) {
+  const email = String(rawEmail || '').trim();
+  if (!email || email.length > 254) {
+    return false;
+  }
+
+  const emailPattern =
+    /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
+  if (!emailPattern.test(email)) {
+    return false;
+  }
+
+  const parts = email.split('@');
+  if (parts.length !== 2) {
+    return false;
+  }
+
+  const [localPart, domainPart] = parts;
+  if (
+    localPart.startsWith('.') ||
+    localPart.endsWith('.') ||
+    localPart.includes('..') ||
+    domainPart.includes('..')
+  ) {
+    return false;
+  }
+
+  const domainLabels = domainPart.split('.');
+  const tld = domainLabels[domainLabels.length - 1];
+  if (!/^[a-zA-Z]{2,}$/.test(tld)) {
+    return false;
+  }
+
+  return domainLabels.every(
+    (label) => label.length > 0 && !label.startsWith('-') && !label.endsWith('-')
+  );
+}
+
+function setFieldValidationState(inputEl, errorEl, errorMessage) {
+  if (!inputEl || !errorEl) {
+    return;
+  }
+
+  if (errorMessage) {
+    inputEl.setAttribute('aria-invalid', 'true');
+    inputEl.classList.add('is-invalid');
+    inputEl.classList.remove('is-valid');
+    errorEl.textContent = errorMessage;
+  } else {
+    inputEl.setAttribute('aria-invalid', 'false');
+    inputEl.classList.remove('is-invalid');
+    errorEl.textContent = '';
+    if (inputEl.value.trim().length > 0) {
+      inputEl.classList.add('is-valid');
+    } else {
+      inputEl.classList.remove('is-valid');
+    }
+  }
+}
+
+function updateCharacterCounter(messageInput, counterEl) {
+  if (!messageInput || !counterEl) {
+    return;
+  }
+
+  const trimmedLength = messageInput.value.trim().length;
+  const isMet = trimmedLength >= MIN_MESSAGE_LENGTH;
+  counterEl.textContent = isMet
+    ? `${trimmedLength} characters (${MIN_MESSAGE_LENGTH} min met)`
+    : `${trimmedLength} / ${MIN_MESSAGE_LENGTH} min characters`;
+  counterEl.classList.toggle('is-met', isMet);
+}
+
+function showFormSuccess(statusEl, messageText) {
+  if (!statusEl) {
+    return;
+  }
+
+  statusEl.replaceChildren();
+  const icon = createSvgIcon('0 0 24 24', [
+    { tag: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
+    { tag: 'path', attrs: { d: 'M9 12l2 2 4-4' } },
+  ]);
+  icon.classList.add('form-status-icon');
+
+  const text = document.createElement('span');
+  text.textContent = messageText;
+
+  statusEl.append(icon, text);
+  statusEl.hidden = false;
+}
+
+function hideFormSuccess(statusEl) {
+  if (!statusEl || statusEl.hidden) {
+    return;
+  }
+  statusEl.hidden = true;
+  statusEl.replaceChildren();
+}
+
+function initContactForm() {
+  const form = document.querySelector('#contact-form');
+  const nameInput = document.querySelector('#contact-name');
+  const emailInput = document.querySelector('#contact-email');
+  const messageInput = document.querySelector('#contact-message');
+  const nameError = document.querySelector('#contact-name-error');
+  const emailError = document.querySelector('#contact-email-error');
+  const messageError = document.querySelector('#contact-message-error');
+  const messageCounter = document.querySelector('#contact-message-counter');
+  const statusBanner = document.querySelector('#contact-status');
+  const submitBtn = document.querySelector('#contact-submit-btn');
+
+  if (
+    !form ||
+    !nameInput ||
+    !emailInput ||
+    !messageInput ||
+    !nameError ||
+    !emailError ||
+    !messageError
+  ) {
+    return;
+  }
+
+  let isSubmitting = false;
+  let submitCooldownId = null;
+
+  const validateName = () => {
+    const isValid = nameInput.value.trim().length > 0;
+    setFieldValidationState(
+      nameInput,
+      nameError,
+      isValid ? '' : CONTACT_MESSAGES.nameError
+    );
+    return isValid;
+  };
+
+  const validateEmail = () => {
+    const isValid = isValidEmail(emailInput.value);
+    setFieldValidationState(
+      emailInput,
+      emailError,
+      isValid ? '' : CONTACT_MESSAGES.emailError
+    );
+    return isValid;
+  };
+
+  const validateMessage = () => {
+    const isValid = messageInput.value.trim().length >= MIN_MESSAGE_LENGTH;
+    setFieldValidationState(
+      messageInput,
+      messageError,
+      isValid ? '' : CONTACT_MESSAGES.messageError
+    );
+    return isValid;
+  };
+
+  const fieldConfigs = [
+    { input: nameInput, error: nameError, validate: validateName },
+    { input: emailInput, error: emailError, validate: validateEmail },
+    { input: messageInput, error: messageError, validate: validateMessage },
+  ];
+
+  fieldConfigs.forEach(({ input, validate }) => {
+    input.addEventListener('input', () => {
+      hideFormSuccess(statusBanner);
+
+      if (input === messageInput) {
+        updateCharacterCounter(messageInput, messageCounter);
+      }
+
+      if (
+        input.classList.contains('is-invalid') ||
+        input.getAttribute('aria-invalid') === 'true'
+      ) {
+        validate();
+      }
+    });
+
+    input.addEventListener('blur', () => {
+      if (
+        input.value.length > 0 ||
+        input.classList.contains('is-invalid') ||
+        input.getAttribute('aria-invalid') === 'true'
+      ) {
+        validate();
+      }
+    });
+  });
+
+  updateCharacterCounter(messageInput, messageCounter);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (isSubmitting) {
+      return;
+    }
+
+    const results = fieldConfigs.map(({ input, validate }) => ({
+      input,
+      isValid: validate(),
+    }));
+
+    const firstInvalid = results.find((item) => !item.isValid);
+    if (firstInvalid) {
+      hideFormSuccess(statusBanner);
+      firstInvalid.input.focus();
+      return;
+    }
+
+    isSubmitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+    }
+
+    showFormSuccess(statusBanner, CONTACT_MESSAGES.success);
+    form.reset();
+
+    fieldConfigs.forEach(({ input, error }) => {
+      setFieldValidationState(input, error, '');
+    });
+    updateCharacterCounter(messageInput, messageCounter);
+
+    if (submitCooldownId) {
+      window.clearTimeout(submitCooldownId);
+    }
+    submitCooldownId = window.setTimeout(() => {
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+      }
+    }, 450);
+  });
+}
+
+/* ==========================================================================
    3. Active Navigation Highlighting, Smooth Scroll, Scroll-to-Top & Reveals
    ========================================================================== */
 
@@ -1269,7 +1521,7 @@ function initScrollReveal() {
   }
 
   const revealTargets = document.querySelectorAll(
-    '.about-layout, .skill-group, .contact-card'
+    '.about-layout, .skill-group, .contact-info-panel, .contact-form-panel'
   );
 
   if (revealTargets.length === 0) {
@@ -1313,6 +1565,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initProjectsSection();
   initGitHubSection();
+  initContactForm();
   initActiveNavOnScroll();
   initSmoothAnchors();
   initScrollToTop();

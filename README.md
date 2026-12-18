@@ -1,75 +1,85 @@
 # DevStudio — Personal Developer Portfolio
 
-A modern personal developer portfolio website built by **Pruthviraj Patil** for the **SkillMe Web Development Internship** using semantic HTML5, mobile-first CSS3, and Vanilla JavaScript (ES6+).
+A modern, responsive, and accessible personal developer portfolio built by **Pruthviraj Patil** for the **SkillMe Web Development Internship** using semantic HTML5, mobile-first CSS3, and Vanilla JavaScript (ES6+).
 
 - **Live Website**: [https://pruthviraj-patil20.github.io/DevStudio/](https://pruthviraj-patil20.github.io/DevStudio/)
 - **GitHub Repository**: [https://github.com/Pruthviraj-patil20/DevStudio](https://github.com/Pruthviraj-patil20/DevStudio)
 
-## Project Overview
+---
 
-**DevStudio** showcases the profile, technical skills, featured projects, live GitHub repositories, and contact channels of **Pruthviraj Patil** (Frontend Developer & B.Tech Student). Built without external CSS or JavaScript frameworks, the portfolio pairs a dual-theme design system (Dark default `#070B14`, `#0F172A`, `#6366F1`, `#22D3EE` and Light `#F8FAFC`, `#F1F5F9`, `#4F46E5`, `#0369A1`) with responsive mobile-first layouts, live GitHub REST API integration, and modular Vanilla JavaScript interactivity.
+## Project Introduction
 
-## Internship Progress
+**DevStudio** presents the developer profile, technical skills, featured web projects, live GitHub repositories, and interactive contact experience of **Pruthviraj Patil** (Frontend Developer & B.Tech Student). Engineered without external CSS or JavaScript frameworks, the portfolio pairs an indigo-and-cyan dual-theme design system with keyboard-accessible navigation, client-side form validation, live GitHub REST API data fetching, and search-engine-ready metadata.
 
-### Week 1 — Completed Features (HTML5 & CSS3 Foundation)
+---
 
-- **Sticky Glassmorphism Navigation**: Translucent sticky header with backdrop blur, custom `PP` monogram logo, and animated underline hover transitions.
-- **Two-Column Hero Section**: Introduction eyebrow badge, animated gradient name highlight, role subtitle, action buttons (`Explore Projects`, `Contact Me`, `GitHub Profile`), and framed portrait (`images/profile.jpg`) with ambient glow and floating animation.
-- **About Me Section**: Balanced two-column layout pairing core focus pillars with readable bio copy.
-- **Technical Skills Grid**: Categorized skill cards for 12 technologies (`HTML5`, `CSS3`, `JavaScript`, `React JS`, `Node.js`, `Express.js`, `C++`, `Python`, `NumPy`, `Pandas`, `Git`, `GitHub`) with custom inline SVG icons.
-- **Featured Projects Showcase**: Six project cards (`OmniStore`, `StudyFlow`, `CareCircle`, `Kisan Suraksha`, `Weather App`, `Movie Search App`) with custom local SVG illustrations and aligned action buttons.
-- **Contact & Footer**: Interactive contact cards (`GitHub`, `LinkedIn`, `Email`), social links, quick navigation, `Back to Top` link, and copyright notice.
+## Technology Stack
 
-### Week 2 — Completed Features (Responsive Design & Dynamic JavaScript)
+- **HTML5**: Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>`, `<footer>`), accessible form controls, Open Graph / Twitter metadata, canonical URL, and JSON-LD structured data.
+- **CSS3**: Custom properties (`:root` Light Mode and `body.dark` Dark Mode), mobile-first `min-width` media queries (`480px`, `600px`, `768px`, `1024px`), Flexbox, CSS Grid, glassmorphism navigation, shimmer skeleton loaders, and `prefers-reduced-motion: reduce` support.
+- **Vanilla JavaScript (ES6+)**: Modular, dependency-free interactivity loaded with `defer`, including `fetch()` + `async`/`await`, DOM manipulation via `createElement` / `textContent`, `localStorage` persistence, `IntersectionObserver`, and client-side contact form validation.
+- **Browser & Web APIs**: GitHub REST API v3, Web Storage API (`localStorage`), `IntersectionObserver` API, `Intl.DateTimeFormat`, and `window.matchMedia()`.
+- **Typography & Graphics**: `Space Grotesk` & `Inter` (preconnected & non-render-blocking via `media="print" onload`), plus inline & local SVG icons and illustrations.
 
-- **Mobile-First Responsive Web Design**: Refactored `style.css` using mobile-first `min-width` media queries (`480px`, `600px`, `768px`, `1024px`) supporting viewports from `320px` up to `1920px` with zero horizontal overflow:
-  - **Mobile (`< 768px`)**: Single-column hero layout, centered profile portrait, 1 project card per row, touch-friendly `44px+` buttons, and hamburger navigation.
-  - **Tablet (`768px – 1023px`)**: Balanced hero layout, 2 project cards per row, and responsive 2-column skill lists.
-  - **Desktop (`1024px+`)**: Two-column hero layout, 3 project cards per row, 4-column wide skill groups, and full horizontal navigation bar.
-- **JavaScript Hamburger Menu**: Upgraded the Week 1 CSS checkbox toggle to an accessible `<button>` (`aria-expanded`, `aria-controls`) toggled via the `.open` class with animated hamburger-to-X transformation. Automatically closes on link click, outside click, `Escape` key press, and desktop resize.
-- **Dynamic Project Rendering**: Moved all six hardcoded HTML project cards into a structured `projects` array of objects in `script.js` (`id`, `title`, `description`, `image`, `imageAlt`, `tags`, `category`, `link`, `github`) and implemented a reusable `renderProjects(projectList)` function using `document.createElement()`, deduplication, and an empty-state fallback.
-- **Category Filtering**: Dynamically generated pill-shaped category filter buttons (`All Projects`, `HTML & CSS`, `JavaScript`, `React JS`, `Full Stack`) from project data with `Array.prototype.filter()`, `aria-pressed` states, keyboard arrow navigation, dynamic project count (`Showing X of Y projects`), and smooth card fade-in animations.
-- **Premium Interactions & Accessibility**: Active navigation highlighting on scroll via `IntersectionObserver`, smooth section scrolling, floating scroll-to-top button, progressive scroll-reveal animations, and full `prefers-reduced-motion: reduce` support.
+---
 
-### Week 3 — Completed Features (Live GitHub Repositories & Dark/Light Mode)
+## Website Features
 
-- **GitHub REST API Integration (`loadRepos()`)**: Fetches live public repositories from `https://api.github.com/users/Pruthviraj-patil20/repos?sort=updated&per_page=100` using `fetch()`, `async`/`await`, `response.ok` validation, and `try`/`catch`/`finally` without exposing tokens.
-- **GitHub Repositories Section (`#github`)**: Dedicated section placed between Featured Projects and Contact with a `GitHub` navigation link, initially displaying up to 6 repositories sorted by most recently updated, a **Show More** button for additional repositories, and a **View GitHub Profile** CTA button.
-- **Premium Repository Cards**: Responsive 3-column (desktop), 2-column (tablet), and 1-column (mobile) grid cards built with safe DOM APIs (`createElement`, `textContent`, SVG namespaces) showing repository icon, name, description (with fallback), primary language badge & color indicator, star count, fork count, formatted last updated date, and a secure `View Repository` button (`target="_blank" rel="noopener noreferrer"`).
-- **Programming Language Filter**: Dynamically generated `<select>` filter populated from unique API languages (`All Languages` plus detected languages), providing instant filtering without page reload, updated repository counts, and a clear empty-state fallback.
-- **Loading, Error & Rate-Limit Handling**: Animated skeleton cards with shimmer effect and a `"Loading repositories..."` banner during fetch, dedicated GitHub API rate-limit messaging, network failure messaging with a functional **Retry** button, and isolated error handling so other sections remain unaffected.
-- **Dark & Light Mode System**: Reusable CSS variables in `:root` (Light Mode: `#F8FAFC`, `#F1F5F9`, `#FFFFFF`, `#0F172A`, `#475569`, `#4F46E5`, `#0369A1`) and `body.dark` (Dark Mode default: `#070B14`, `#0F172A`, `#141E30`, `#F8FAFC`, `#A3B1C6`, `#6366F1`, `#22D3EE`) applied across every section, preserving the original profile photo without color filters.
-- **LocalStorage Theme Persistence**: Persists user preference under `devstudio-theme` (`dark` or `light`), prevents theme flashing on reload, handles unavailable `localStorage` gracefully, dynamically swaps sun/moon icons and `aria-label`, supports keyboard navigation, and respects `prefers-reduced-motion`.
+- **Sticky Glassmorphism Header & Skip Link**: Includes a keyboard-accessible **Skip to main content** link, custom `PP` brand monogram, active section highlighting on scroll, theme toggle, and mobile hamburger menu.
+- **Hero Section**: Eyebrow badge, animated gradient name highlight, role subtitle, primary action buttons (`Explore Projects`, `Contact Me`, `GitHub Profile`), and framed portrait (`images/profile.jpg`) with eager high-priority loading (`fetchpriority="high"`).
+- **About & Technical Skills**: Two-column About layout paired with categorized skill groups covering 12 technologies (`HTML5`, `CSS3`, `JavaScript`, `React JS`, `C++`, `Python`, `NumPy`, `Pandas`, `Node.js`, `Express.js`, `Git`, `GitHub`).
+- **Featured Projects Showcase**: Six dynamically rendered project cards (`OmniStore`, `StudyFlow`, `CareCircle`, `Kisan Suraksha`, `Weather App`, `Movie Search App`) with interactive category filter pills (`All Projects`, `HTML & CSS`, `JavaScript`, `React JS`, `Full Stack`), live result counter, keyboard arrow navigation, and lazy-loaded SVG previews.
+- **Live GitHub Repositories**: Fetches public repositories directly from GitHub, supports dynamic programming language filtering, `Show More` pagination, skeleton shimmer loading states, and graceful rate-limit/network error recovery with a `Retry` button.
+- **Dual Dark & Light Mode**: Defaults to Dark Mode and persists user selection under `devstudio-theme` in `localStorage` with an inline pre-paint script to prevent flash of unstyled theme.
+- **Two-Column Contact Section & Demo Form**: Balanced desktop two-column layout (single-column on mobile) combining direct developer profile links with an accessible, client-side validated contact form.
 
-## JavaScript Concepts Used
+---
 
-- ES6+ syntax (`const`, `let`, arrow functions, template literals, destructuring/spread)
-- Asynchronous JavaScript (`fetch()`, `async`/`await`, `response.ok` checks, `try`/`catch`/`finally`)
-- Data modeling with arrays of objects (`projects`, live GitHub API repository payloads)
-- Higher-order array methods (`.filter()`, `.map()`, `.forEach()`, `.some()`, `.sort()`) and `Set` deduplication
-- Safe DOM selection and manipulation (`document.querySelector()`, `document.createElement()`, `document.createElementNS()`, `textContent`, `replaceChildren()`, `classList.toggle()`)
-- Web Storage API (`window.localStorage` with `try`/`catch` fallback)
-- `Intl.DateTimeFormat` for clean repository update dates
-- Event handling (`addEventListener()`, `change` events, outside-click detection, keyboard `Escape` & arrow navigation, `resize` and `scroll` listeners)
-- `IntersectionObserver` API for active section tracking and progressive scroll reveals
-- Accessibility attributes (`aria-expanded`, `aria-controls`, `aria-pressed`, `aria-live`, `aria-current`, `aria-label`) and `window.matchMedia()` for reduced motion
+## Four-Week Internship Progress
 
-## Technologies Used
+### Week 1: Semantic HTML, CSS and Portfolio Layout
+- Built the semantic HTML5 structure (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) and sticky glassmorphism navigation bar with custom `PP` monogram.
+- Designed the two-column hero with framed portrait (`images/profile.jpg`), About Me pillars, Technical Skills grid, Featured Projects cards, and footer layout.
 
-- **HTML5**: Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>`, `<footer>`)
-- **CSS3**: Custom properties (`:root` and `body.dark`), mobile-first media queries, Flexbox, CSS Grid, keyframe shimmer/card animations, and `backdrop-filter`
-- **Vanilla JavaScript (ES6+)**: Modular, dependency-free interactivity loaded with `defer`
-- **REST APIs & Browser APIs**: GitHub REST API v3, Fetch API, LocalStorage, IntersectionObserver
-- **Google Fonts & SVG**: `Space Grotesk`, `Inter`, and custom inline/local SVG icons & illustrations
+### Week 2: Responsive Design, JavaScript Interactions and Dynamic Project Filters
+- Refactored `style.css` with mobile-first `min-width` breakpoints supporting `320px` to `1920px` without horizontal overflow.
+- Replaced the CSS toggle with an accessible JavaScript mobile hamburger menu (`aria-expanded`, `aria-controls`, `Escape` handling, outside-click dismissal).
+- Moved project cards into a structured `projects` array in `script.js` with `renderProjects()`, category pill filtering, keyboard arrow navigation, active nav highlighting via `IntersectionObserver`, and scroll-reveal animations.
 
-## Folder Structure
+### Week 3: Live GitHub Repositories, Dark Mode and LocalStorage Persistence
+- Integrated the GitHub REST API (`loadRepos()`) using `fetch()` and `async`/`await` to display live public repositories with star/fork counts, formatted update dates, and language badges.
+- Added a dynamically populated programming language `<select>` filter, `Show More` pagination, animated skeleton loading cards, and error/rate-limit handling with `Retry`.
+- Implemented CSS custom-property theming for Light and Dark modes with `localStorage` persistence (`devstudio-theme`) and pre-paint anti-flash support.
+
+### Week 4: Contact Form Validation, Accessibility, SEO and Final Deployment
+- Upgraded `#contact` into a balanced two-column desktop layout featuring real GitHub/repository links on the left and a modern contact form on the right.
+- Implemented Vanilla JavaScript form validation (`addEventListener()`, `event.preventDefault()`, `String.trim()`, email format verification, 20-character trimmed message minimum, live character counter, inline error messages, first-invalid-field focus, duplicate-submit guard, and honest demo confirmation).
+- Completed accessibility, SEO, performance, and Lighthouse audits achieving **100** in Accessibility, Best Practices, and SEO across Desktop and Mobile, and **100** (Desktop) / **94** (Mobile) in Performance.
+
+---
+
+## Project Architecture
 
 ```text
 DevStudio/
 ├── index.html
 ├── style.css
 ├── script.js
+├── sitemap.xml
 ├── README.md
+├── docs/
+│   └── screenshots/
+│       ├── homepage.png
+│       ├── about-and-skills.png
+│       ├── technical-skills.png
+│       ├── featured-projects.png
+│       ├── github-repositories.png
+│       ├── dark-mode.png
+│       ├── light-mode.png
+│       ├── contact-form.png
+│       ├── contact-form-validated.png
+│       ├── mobile-view.png
+│       └── lighthouse-report.png
 └── images/
     ├── favicon.svg
     ├── profile.jpg
@@ -82,20 +92,114 @@ DevStudio/
         └── movie-search.svg
 ```
 
-## How to Run Locally
+---
 
-1. Clone or open the project folder:
+## Installation & How to Run Locally
+
+No package installation or build step is required.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Pruthviraj-patil20/DevStudio.git
+   ```
+2. Navigate into the project directory:
    ```bash
    cd DevStudio
    ```
-2. Open `index.html` directly in your browser, **or** serve it with a local static server:
+3. Serve the site locally (recommended for testing `fetch()` and relative paths cleanly):
    ```bash
    python3 -m http.server 8080
    ```
-3. Visit `http://localhost:8080` in your browser.
+4. Open `http://localhost:8080` in your browser (or open `index.html` directly).
+
+---
+
+## Key Implementations
+
+### GitHub API Integration
+`loadRepos()` in [script.js](script.js) fetches `https://api.github.com/users/Pruthviraj-patil20/repos?sort=updated&per_page=100`, checks `response.ok` and GitHub rate-limit headers (`X-RateLimit-Remaining`), sorts repositories by `updated_at`, populates unique languages in `#repo-language-filter`, and renders cards via safe DOM APIs (`createElement`, `createElementNS`, `textContent`) without `innerHTML`.
+
+### Theme Persistence
+An inline pre-paint script in [index.html](index.html) reads `localStorage.getItem('devstudio-theme')` before CSS paints to prevent theme flashing, while `initThemeToggle()` in [script.js](script.js) synchronizes `body.dark`, button `aria-label` / `title` attributes, and `localStorage` updates with `try`/`catch` fallbacks.
+
+### Contact Form Validation
+`initContactForm()` in [script.js](script.js) validates `#contact-form` (`novalidate`) on `submit` using `event.preventDefault()`:
+- **Full Name**: Rejects empty and whitespace-only values (`"Please enter your full name."`).
+- **Email Address**: Validates trimmed email structure and TLD (`"Please enter a valid email address."`).
+- **Message**: Requires at least 20 trimmed characters (`"Your message must contain at least 20 characters."`) with a live `#contact-message-counter`.
+- **UX & Error Recovery**: Highlights invalid fields (`aria-invalid="true"`), focuses the first invalid field, preserves user input on invalid submit, clears inline errors immediately upon correction, prevents duplicate submissions, resets form/counter on valid submit, and displays an honest demo confirmation: `"Form validated successfully. This is a demo form and no email was sent."`
+
+### Accessibility Improvements
+- Added a keyboard-visible **Skip to main content** link targeting `#main-content` (`tabindex="-1"`).
+- Resolved `label-content-name-mismatch` in the header and footer `.brand` links by replacing overriding `aria-label` attributes with visible text + `.sr-only` context, and cleaned up project action `aria-label` prefixes and `<select>` labeling.
+- Verified dark and light theme color contrast (including updating Dark Mode `--gradient-brand` to `#818CF8 -> #22D3EE` for AA+ contrast with `#070B14` button text and high-contrast validation tokens).
+- Applied `aria-live="polite"`, `aria-invalid`, `aria-describedby`, `aria-expanded`, `aria-controls`, `aria-pressed`, `aria-current="location"`, visible `:focus-visible` outlines, `44px+` touch targets, and `prefers-reduced-motion` support.
+
+### SEO Improvements
+- Configured `<html lang="en">`, descriptive `<title>`, `<meta name="description">`, `<meta name="author">`, `<meta name="robots">`, `<meta name="theme-color">`, and `<link rel="canonical" href="https://pruthviraj-patil20.github.io/DevStudio/">`.
+- Added Open Graph (`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`) and Twitter Card metadata referencing the live GitHub Pages URL and existing `images/profile.jpg`.
+- Added Schema.org JSON-LD `Person` structured data and [sitemap.xml](sitemap.xml), using relative asset paths compatible with GitHub Pages (`/DevStudio/`).
+
+---
+
+## Lighthouse Audit Results
+
+Audited locally against `http://localhost:8765/` using Lighthouse CLI (Google Chrome 159):
+
+| Form Factor | Performance | Accessibility | Best Practices | SEO | Key Metrics |
+| --- | :---: | :---: | :---: | :---: | --- |
+| **Desktop** | **100** | **100** | **100** | **100** | FCP `0.3 s` · LCP `0.6 s` · TBT `0 ms` · CLS `0` |
+| **Mobile** | **94** | **100** | **100** | **100** | FCP `1.1 s` · LCP `3.1 s` · TBT `0 ms` · CLS `0.017` |
+
+![Lighthouse Report](docs/screenshots/lighthouse-report.png)
+
+---
+
+## Screenshots
+
+### Homepage (Dark Mode)
+![DevStudio Homepage](docs/screenshots/homepage.png)
+
+### About & Technical Skills
+![About Me Section](docs/screenshots/about-and-skills.png)
+![Technical Skills Section](docs/screenshots/technical-skills.png)
+
+### Featured Projects
+![Featured Projects Section](docs/screenshots/featured-projects.png)
+
+### Live GitHub Repositories
+![GitHub Repositories Section](docs/screenshots/github-repositories.png)
+
+### Dark Mode & Light Mode
+![Dark Mode Theme](docs/screenshots/dark-mode.png)
+![Light Mode Theme](docs/screenshots/light-mode.png)
+
+### Contact Form & Validation Feedback
+![Contact Form Two-Column Layout](docs/screenshots/contact-form.png)
+![Contact Form Validation Success](docs/screenshots/contact-form-validated.png)
+
+### Mobile View (375px)
+![Mobile Viewport Layout](docs/screenshots/mobile-view.png)
+
+---
+
+## Learning Outcomes
+
+- Designing a cohesive, framework-free design system with CSS custom properties across Dark and Light themes.
+- Building accessible interactive components (mobile drawer, filter toolbar, live region updates, and validated forms) compliant with WCAG 2.1 AA standards.
+- Integrating third-party REST APIs cleanly with `fetch()`, `async`/`await`, loading skeletons, and resilient error handling.
+- Auditing real browser performance, SEO metadata, responsive breakpoints, and Lighthouse scores.
+
+## Future Improvements
+
+- Add live deployment links and repository URLs for upcoming projects (`StudyFlow`, `CareCircle`, `Kisan Suraksha`, `Weather App`, `Movie Search App`).
+- Connect a serverless or static form endpoint (such as Formspree or Web3Forms) when ready to transition the demo contact form to live email delivery.
+- Add direct email and LinkedIn profile URLs once finalized.
+
+---
 
 ## Author
 
 **Pruthviraj Patil**  
 GitHub: [https://github.com/Pruthviraj-patil20](https://github.com/Pruthviraj-patil20)  
-Portfolio: [https://pruthviraj-patil20.github.io/DevStudio/](https://pruthviraj-patil20.github.io/DevStudio/)
+Live Portfolio: [https://pruthviraj-patil20.github.io/DevStudio/](https://pruthviraj-patil20.github.io/DevStudio/)
