@@ -2,6 +2,8 @@
    DevStudio Portfolio — Interactive JavaScript (ES6+)
    Author: Pruthviraj Patil
    Week 2: Mobile Navigation, Dynamic Project Cards, Filtering & Interactions
+   Week 3: Live GitHub Repositories (Fetch API / Async-Await), Language Filter,
+           Dark & Light Mode with LocalStorage Persistence
    ========================================================================== */
 
 'use strict';
@@ -90,8 +92,110 @@ const DESKTOP_BREAKPOINT = 768;
 const FILTER_ALL = 'all';
 const PREFERRED_CATEGORIES = ['HTML & CSS', 'JavaScript', 'React JS', 'Full Stack'];
 
+const THEME_STORAGE_KEY = 'devstudio-theme';
+const THEME_DARK = 'dark';
+const THEME_LIGHT = 'light';
+
+const GITHUB_REPOS_ENDPOINT =
+  'https://api.github.com/users/Pruthviraj-patil20/repos?sort=updated&per_page=100';
+const REPOS_PAGE_SIZE = 6;
+const UNSPECIFIED_LANGUAGE = 'Not specified';
+
+const LANGUAGE_COLORS = {
+  JavaScript: '#F1E05A',
+  TypeScript: '#3178C6',
+  HTML: '#E34C26',
+  CSS: '#563D7C',
+  Python: '#3572A5',
+  'C++': '#F34B7D',
+  C: '#555555',
+  Java: '#B07219',
+  Shell: '#89E051',
+  'Jupyter Notebook': '#DA5B0B',
+  Go: '#00ADD8',
+  Rust: '#DEA584',
+  PHP: '#4F5D95',
+  Ruby: '#701516',
+  Dart: '#00B4AB',
+  Kotlin: '#A97BFF',
+  Swift: '#F05138',
+  Vue: '#41B883',
+  SCSS: '#C6538C',
+};
+
+const repoState = {
+  allRepos: [],
+  selectedLanguage: FILTER_ALL,
+  visibleCount: REPOS_PAGE_SIZE,
+  isLoading: false,
+};
+
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ==========================================================================
+   0. Dark & Light Mode Theme Persistence
+   ========================================================================== */
+
+function getStoredTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === THEME_LIGHT || saved === THEME_DARK) {
+      return saved;
+    }
+  } catch (error) {
+    /* Gracefully ignore when localStorage is blocked or unavailable */
+  }
+  return THEME_DARK;
+}
+
+function saveStoredTheme(theme) {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch (error) {
+    /* Gracefully ignore when localStorage is blocked or unavailable */
+  }
+}
+
+function applyTheme(theme) {
+  const isDark = theme !== THEME_LIGHT;
+  const themeToggleBtn = document.querySelector('#theme-toggle-btn');
+
+  document.body.classList.toggle('dark', isDark);
+  document.documentElement.classList.remove('theme-preload-light');
+
+  if (themeToggleBtn) {
+    const nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    themeToggleBtn.setAttribute('aria-label', nextLabel);
+    themeToggleBtn.setAttribute('title', nextLabel);
+  }
+}
+
+function initThemeToggle() {
+  const themeToggleBtn = document.querySelector('#theme-toggle-btn');
+  const initialTheme = getStoredTheme();
+
+  applyTheme(initialTheme);
+
+  if (typeof window.requestAnimationFrame === 'function') {
+    window.requestAnimationFrame(() => {
+      document.documentElement.classList.add('theme-ready');
+    });
+  } else {
+    document.documentElement.classList.add('theme-ready');
+  }
+
+  if (!themeToggleBtn) {
+    return;
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    const isCurrentlyDark = document.body.classList.contains('dark');
+    const nextTheme = isCurrentlyDark ? THEME_LIGHT : THEME_DARK;
+    applyTheme(nextTheme);
+    saveStoredTheme(nextTheme);
+  });
+}
 
 /* ==========================================================================
    1. Accessible Mobile Hamburger Menu
@@ -449,6 +553,597 @@ function initProjectsSection() {
 }
 
 /* ==========================================================================
+   2B. Live GitHub Repositories (Fetch API, Async/Await & Language Filter)
+   ========================================================================== */
+
+function createSvgIcon(viewBox, childrenSpec, isStrokeIcon = true) {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', viewBox);
+  svg.setAttribute('aria-hidden', 'true');
+
+  if (isStrokeIcon) {
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.9');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+  } else {
+    svg.setAttribute('fill', 'currentColor');
+  }
+
+  childrenSpec.forEach(({ tag, attrs }) => {
+    const el = document.createElementNS(svgNS, tag);
+    Object.entries(attrs).forEach(([key, value]) => {
+      el.setAttribute(key, value);
+    });
+    svg.appendChild(el);
+  });
+
+  return svg;
+}
+
+function getLanguageColor(language) {
+  if (!language) {
+    return '#94A3B8';
+  }
+  return LANGUAGE_COLORS[language] || '#94A3B8';
+}
+
+function formatRepoDate(isoDate) {
+  if (!isoDate) {
+    return 'Recently';
+  }
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) {
+    return 'Recently';
+  }
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(parsed);
+}
+
+function sanitizeHttpsUrl(url) {
+  if (typeof url === 'string' && url.startsWith('https://')) {
+    return url;
+  }
+  return 'https://github.com/Pruthviraj-patil20';
+}
+
+function updateRepoCount(visibleCount, filteredCount, totalCount) {
+  const repoCountEl = document.querySelector('#repo-count');
+  if (!repoCountEl) {
+    return;
+  }
+
+  repoCountEl.replaceChildren();
+
+  if (totalCount === 0) {
+    repoCountEl.textContent = '0 repositories';
+    return;
+  }
+
+  const noun = filteredCount === 1 ? 'repository' : 'repositories';
+  const prefix = document.createTextNode('Showing ');
+  const highlight = document.createElement('strong');
+  highlight.textContent = String(visibleCount);
+  const middle = document.createTextNode(` of ${filteredCount} ${noun}`);
+  repoCountEl.append(prefix, highlight, middle);
+
+  if (filteredCount !== totalCount) {
+    const totalNote = document.createTextNode(` (${totalCount} total)`);
+    repoCountEl.appendChild(totalNote);
+  }
+}
+
+function renderLoadingState() {
+  const statusEl = document.querySelector('#repos-status');
+  const gridEl = document.querySelector('#repos-grid');
+  const selectEl = document.querySelector('#repo-language-filter');
+  const showMoreBtn = document.querySelector('#repos-show-more-btn');
+  const countEl = document.querySelector('#repo-count');
+
+  if (selectEl) {
+    selectEl.disabled = true;
+  }
+  if (showMoreBtn) {
+    showMoreBtn.hidden = true;
+  }
+  if (countEl) {
+    countEl.textContent = 'Loading repositories...';
+  }
+
+  if (statusEl) {
+    statusEl.replaceChildren();
+    const banner = document.createElement('div');
+    banner.className = 'repos-loading-banner';
+
+    const spinner = document.createElement('span');
+    spinner.className = 'loading-spinner';
+    spinner.setAttribute('aria-hidden', 'true');
+
+    const text = document.createElement('span');
+    text.textContent = 'Loading repositories...';
+
+    banner.append(spinner, text);
+    statusEl.appendChild(banner);
+  }
+
+  if (gridEl) {
+    gridEl.replaceChildren();
+    const skeletonCards = Array.from({ length: REPOS_PAGE_SIZE }, () => {
+      const card = document.createElement('div');
+      card.className = 'repo-skeleton-card';
+      card.setAttribute('aria-hidden', 'true');
+
+      const header = document.createElement('div');
+      header.className = 'skeleton-header';
+      const iconBox = document.createElement('div');
+      iconBox.className = 'skeleton-box';
+      const titleLine = document.createElement('div');
+      titleLine.className = 'skeleton-line skeleton-line-title';
+      header.append(iconBox, titleLine);
+
+      const line1 = document.createElement('div');
+      line1.className = 'skeleton-line';
+      const line2 = document.createElement('div');
+      line2.className = 'skeleton-line skeleton-line-short';
+
+      const meta = document.createElement('div');
+      meta.className = 'skeleton-meta';
+      const pill1 = document.createElement('div');
+      pill1.className = 'skeleton-pill';
+      const pill2 = document.createElement('div');
+      pill2.className = 'skeleton-pill';
+      meta.append(pill1, pill2);
+
+      const btn = document.createElement('div');
+      btn.className = 'skeleton-line skeleton-btn';
+
+      card.append(header, line1, line2, meta, btn);
+      return card;
+    });
+
+    gridEl.append(...skeletonCards);
+  }
+}
+
+function clearReposStatus() {
+  const statusEl = document.querySelector('#repos-status');
+  if (statusEl) {
+    statusEl.replaceChildren();
+  }
+}
+
+function renderReposError(message, titleText = 'Repository Sync Interrupted') {
+  const gridEl = document.querySelector('#repos-grid');
+  const selectEl = document.querySelector('#repo-language-filter');
+  const showMoreBtn = document.querySelector('#repos-show-more-btn');
+  const countEl = document.querySelector('#repo-count');
+
+  clearReposStatus();
+
+  if (selectEl) {
+    selectEl.disabled = true;
+  }
+  if (showMoreBtn) {
+    showMoreBtn.hidden = true;
+  }
+  if (countEl) {
+    countEl.textContent = 'Repositories unavailable';
+  }
+  if (!gridEl) {
+    return;
+  }
+
+  gridEl.replaceChildren();
+
+  const errorCard = document.createElement('div');
+  errorCard.className = 'repos-error-card';
+  errorCard.setAttribute('role', 'alert');
+
+  const iconWrap = document.createElement('div');
+  iconWrap.className = 'repos-error-icon';
+  iconWrap.appendChild(
+    createSvgIcon('0 0 24 24', [
+      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
+      { tag: 'path', attrs: { d: 'M12 8v4M12 16h.01' } },
+    ])
+  );
+
+  const heading = document.createElement('h3');
+  heading.className = 'repos-error-title';
+  heading.textContent = titleText;
+
+  const text = document.createElement('p');
+  text.className = 'repos-error-text';
+  text.textContent = message;
+
+  const retryBtn = document.createElement('button');
+  retryBtn.type = 'button';
+  retryBtn.className = 'btn btn-primary';
+  retryBtn.textContent = 'Retry';
+  retryBtn.addEventListener('click', () => {
+    loadRepos();
+  });
+
+  errorCard.append(iconWrap, heading, text, retryBtn);
+  gridEl.appendChild(errorCard);
+}
+
+function populateLanguageFilter(repos) {
+  const selectEl = document.querySelector('#repo-language-filter');
+  if (!selectEl) {
+    return;
+  }
+
+  const languageSet = new Set();
+  let hasUnspecified = false;
+
+  repos.forEach((repo) => {
+    if (repo.language && typeof repo.language === 'string') {
+      languageSet.add(repo.language);
+    } else {
+      hasUnspecified = true;
+    }
+  });
+
+  const sortedLanguages = Array.from(languageSet).sort((a, b) =>
+    a.localeCompare(b)
+  );
+  if (hasUnspecified) {
+    sortedLanguages.push(UNSPECIFIED_LANGUAGE);
+  }
+
+  selectEl.replaceChildren();
+
+  const allOption = document.createElement('option');
+  allOption.value = FILTER_ALL;
+  allOption.textContent = 'All Languages';
+  selectEl.appendChild(allOption);
+
+  sortedLanguages.forEach((lang) => {
+    const option = document.createElement('option');
+    option.value = lang;
+    option.textContent = lang;
+    selectEl.appendChild(option);
+  });
+
+  if (
+    repoState.selectedLanguage !== FILTER_ALL &&
+    !sortedLanguages.includes(repoState.selectedLanguage)
+  ) {
+    repoState.selectedLanguage = FILTER_ALL;
+  }
+
+  selectEl.value = repoState.selectedLanguage;
+  selectEl.disabled = repos.length === 0;
+}
+
+function createRepoCard(repo, index) {
+  const card = document.createElement('article');
+  card.className = 'repo-card repo-card-animate';
+  if (!prefersReducedMotion()) {
+    card.style.animationDelay = `${Math.min(index, 8) * 50}ms`;
+  }
+
+  const header = document.createElement('div');
+  header.className = 'repo-card-header';
+
+  const iconBadge = document.createElement('span');
+  iconBadge.className = 'repo-icon-badge';
+  iconBadge.appendChild(
+    createSvgIcon('0 0 24 24', [
+      {
+        tag: 'path',
+        attrs: {
+          d: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z',
+        },
+      },
+    ])
+  );
+
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'repo-title-wrap';
+
+  const nameEl = document.createElement('h3');
+  nameEl.className = 'repo-name';
+  nameEl.textContent = repo.name || 'Untitled Repository';
+  titleWrap.appendChild(nameEl);
+
+  header.append(iconBadge, titleWrap);
+
+  const descriptionEl = document.createElement('p');
+  descriptionEl.className = 'repo-description';
+  const rawDescription =
+    typeof repo.description === 'string' ? repo.description.trim() : '';
+  descriptionEl.textContent = rawDescription || 'No description provided.';
+
+  const metaRow = document.createElement('div');
+  metaRow.className = 'repo-meta-row';
+
+  const languageLabelText =
+    typeof repo.language === 'string' && repo.language.trim()
+      ? repo.language.trim()
+      : UNSPECIFIED_LANGUAGE;
+
+  const langBadge = document.createElement('span');
+  langBadge.className = 'repo-language-badge';
+
+  const langDot = document.createElement('span');
+  langDot.className = 'lang-dot';
+  langDot.style.backgroundColor = getLanguageColor(repo.language);
+  langDot.setAttribute('aria-hidden', 'true');
+
+  const langText = document.createElement('span');
+  langText.textContent = languageLabelText;
+
+  langBadge.append(langDot, langText);
+
+  const statsWrap = document.createElement('div');
+  statsWrap.className = 'repo-stats';
+
+  const starCount = Number(repo.stargazers_count) || 0;
+  const starStat = document.createElement('span');
+  starStat.className = 'repo-stat';
+  starStat.setAttribute('aria-label', `${starCount} stars`);
+  starStat.title = `${starCount} stars`;
+  starStat.appendChild(
+    createSvgIcon('0 0 24 24', [
+      {
+        tag: 'polygon',
+        attrs: {
+          points:
+            '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2',
+        },
+      },
+    ])
+  );
+  const starText = document.createElement('span');
+  starText.textContent = String(starCount);
+  starStat.appendChild(starText);
+
+  const forkCount = Number(repo.forks_count) || 0;
+  const forkStat = document.createElement('span');
+  forkStat.className = 'repo-stat';
+  forkStat.setAttribute('aria-label', `${forkCount} forks`);
+  forkStat.title = `${forkCount} forks`;
+  forkStat.appendChild(
+    createSvgIcon('0 0 24 24', [
+      { tag: 'circle', attrs: { cx: '12', cy: '18', r: '3' } },
+      { tag: 'circle', attrs: { cx: '6', cy: '6', r: '3' } },
+      { tag: 'circle', attrs: { cx: '18', cy: '6', r: '3' } },
+      { tag: 'path', attrs: { d: 'M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9M12 12v3' } },
+    ])
+  );
+  const forkText = document.createElement('span');
+  forkText.textContent = String(forkCount);
+  forkStat.appendChild(forkText);
+
+  statsWrap.append(starStat, forkStat);
+  metaRow.append(langBadge, statsWrap);
+
+  const updatedEl = document.createElement('p');
+  updatedEl.className = 'repo-updated';
+  updatedEl.appendChild(
+    createSvgIcon('0 0 24 24', [
+      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
+      { tag: 'path', attrs: { d: 'M12 6v6l4 2' } },
+    ])
+  );
+  const updatedText = document.createElement('span');
+  updatedText.textContent = `Updated ${formatRepoDate(repo.updated_at)}`;
+  updatedEl.appendChild(updatedText);
+
+  const actions = document.createElement('div');
+  actions.className = 'repo-actions';
+
+  const viewRepoBtn = document.createElement('a');
+  viewRepoBtn.className = 'btn btn-outline';
+  viewRepoBtn.href = sanitizeHttpsUrl(repo.html_url);
+  viewRepoBtn.target = '_blank';
+  viewRepoBtn.rel = 'noopener noreferrer';
+
+  const btnLabel = document.createElement('span');
+  btnLabel.textContent = 'View Repository';
+
+  const externalIcon = createSvgIcon('0 0 24 24', [
+    { tag: 'path', attrs: { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' } },
+    { tag: 'polyline', attrs: { points: '15 3 21 3 21 9' } },
+    { tag: 'line', attrs: { x1: '10', y1: '14', x2: '21', y2: '3' } },
+  ]);
+  externalIcon.classList.add('btn-icon');
+
+  viewRepoBtn.append(btnLabel, externalIcon);
+  actions.appendChild(viewRepoBtn);
+
+  card.append(header, descriptionEl, metaRow, updatedEl, actions);
+  return card;
+}
+
+function getFilteredRepos() {
+  if (repoState.selectedLanguage === FILTER_ALL) {
+    return repoState.allRepos;
+  }
+  if (repoState.selectedLanguage === UNSPECIFIED_LANGUAGE) {
+    return repoState.allRepos.filter(
+      (repo) => !repo.language || !repo.language.trim()
+    );
+  }
+  return repoState.allRepos.filter(
+    (repo) => repo.language === repoState.selectedLanguage
+  );
+}
+
+function renderFilteredRepos() {
+  const gridEl = document.querySelector('#repos-grid');
+  const showMoreBtn = document.querySelector('#repos-show-more-btn');
+  const selectEl = document.querySelector('#repo-language-filter');
+
+  if (!gridEl) {
+    return;
+  }
+
+  const filteredRepos = getFilteredRepos();
+  const visibleRepos = filteredRepos.slice(0, repoState.visibleCount);
+
+  gridEl.replaceChildren();
+  updateRepoCount(
+    visibleRepos.length,
+    filteredRepos.length,
+    repoState.allRepos.length
+  );
+
+  if (filteredRepos.length === 0) {
+    if (showMoreBtn) {
+      showMoreBtn.hidden = true;
+    }
+
+    const emptyState = document.createElement('div');
+    emptyState.className = 'repos-empty';
+
+    const emptyTitle = document.createElement('h3');
+    emptyTitle.className = 'repos-empty-title';
+    emptyTitle.textContent = 'No repositories match this language';
+
+    const emptyText = document.createElement('p');
+    emptyText.className = 'repos-empty-text';
+    emptyText.textContent =
+      repoState.allRepos.length === 0
+        ? 'No public repositories were returned from GitHub right now.'
+        : 'No public repositories match the selected programming language. Reset the filter to view all repositories.';
+
+    emptyState.append(emptyTitle, emptyText);
+
+    if (repoState.selectedLanguage !== FILTER_ALL) {
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'btn btn-secondary';
+      resetBtn.textContent = 'Show All Languages';
+      resetBtn.addEventListener('click', () => {
+        repoState.selectedLanguage = FILTER_ALL;
+        repoState.visibleCount = REPOS_PAGE_SIZE;
+        if (selectEl) {
+          selectEl.value = FILTER_ALL;
+        }
+        renderFilteredRepos();
+      });
+      emptyState.appendChild(resetBtn);
+    }
+
+    gridEl.appendChild(emptyState);
+    return;
+  }
+
+  const cards = visibleRepos.map((repo, index) => createRepoCard(repo, index));
+  gridEl.append(...cards);
+
+  if (showMoreBtn) {
+    const hasMore = visibleRepos.length < filteredRepos.length;
+    showMoreBtn.hidden = !hasMore;
+    showMoreBtn.textContent = 'Show More';
+  }
+}
+
+async function loadRepos() {
+  if (repoState.isLoading) {
+    return;
+  }
+
+  repoState.isLoading = true;
+  renderLoadingState();
+
+  try {
+    const response = await fetch(GITHUB_REPOS_ENDPOINT, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+      },
+    });
+
+    if (!response.ok) {
+      const remaining = response.headers.get('X-RateLimit-Remaining');
+      let apiMessage = '';
+      try {
+        const errPayload = await response.json();
+        apiMessage =
+          errPayload && typeof errPayload.message === 'string'
+            ? errPayload.message
+            : '';
+      } catch (parseError) {
+        apiMessage = '';
+      }
+
+      const isRateLimited =
+        response.status === 429 ||
+        (response.status === 403 &&
+          (remaining === '0' ||
+            apiMessage.toLowerCase().includes('rate limit')));
+
+      const requestError = new Error(
+        isRateLimited ? 'GitHub API rate limit exceeded.' : `HTTP ${response.status}`
+      );
+      requestError.isRateLimit = isRateLimited;
+      throw requestError;
+    }
+
+    const repos = await response.json();
+    if (!Array.isArray(repos)) {
+      throw new Error('Unexpected GitHub API response format.');
+    }
+
+    const sortedRepos = [...repos].sort((a, b) => {
+      const dateA = new Date(a.updated_at || 0).getTime();
+      const dateB = new Date(b.updated_at || 0).getTime();
+      return dateB - dateA;
+    });
+
+    repoState.allRepos = sortedRepos;
+    repoState.visibleCount = REPOS_PAGE_SIZE;
+
+    populateLanguageFilter(sortedRepos);
+    renderFilteredRepos();
+  } catch (error) {
+    if (error && error.isRateLimit) {
+      renderReposError(
+        'GitHub API rate limit exceeded. Please wait a few minutes and try again.',
+        'GitHub Rate Limit Reached'
+      );
+    } else {
+      renderReposError(
+        'Unable to load GitHub repositories. Please check your connection and try again.'
+      );
+    }
+  } finally {
+    repoState.isLoading = false;
+    clearReposStatus();
+  }
+}
+
+function initGitHubSection() {
+  const selectEl = document.querySelector('#repo-language-filter');
+  const showMoreBtn = document.querySelector('#repos-show-more-btn');
+
+  if (selectEl) {
+    selectEl.addEventListener('change', (event) => {
+      repoState.selectedLanguage = event.target.value || FILTER_ALL;
+      repoState.visibleCount = REPOS_PAGE_SIZE;
+      renderFilteredRepos();
+    });
+  }
+
+  if (showMoreBtn) {
+    showMoreBtn.addEventListener('click', () => {
+      repoState.visibleCount += REPOS_PAGE_SIZE;
+      renderFilteredRepos();
+    });
+  }
+
+  loadRepos();
+}
+
+/* ==========================================================================
    3. Active Navigation Highlighting, Smooth Scroll, Scroll-to-Top & Reveals
    ========================================================================== */
 
@@ -614,8 +1309,10 @@ function initScrollReveal() {
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initMobileMenu();
   initProjectsSection();
+  initGitHubSection();
   initActiveNavOnScroll();
   initSmoothAnchors();
   initScrollToTop();
